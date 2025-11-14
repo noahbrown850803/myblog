@@ -15,16 +15,35 @@
   --spacing-xl: 32px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --max-width: 1080px;
+  --max-width: 1200px;
+  /* 渐变色系统（2023趋势：浅蓝线性渐变，120度） */
+  --primary-grad-angle: 120deg;
+  --primary-grad-start: #E6F7FF;
+  --primary-grad-end: #B3E0FF;
+  --overlay-opacity: 0.1; /* 10% 透明叠加层（Multiply） */
+  /* 状态色系统 */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --error: #DC2626;
+  /* 文本对比增强（满足 AA 4.5:1） */
+  --text-strong: #0F172A;
+  /* 阴影与动效系统 */
+  --shadow-base: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-hover: 0 4px 8px rgba(0,0,0,0.15);
+  --duration-hover: 300ms;
+  --duration-active: 200ms;
+  --ease-out: ease-out;
+  --ease-in: ease-in;
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
   margin: 0;
-  color: var(--text-color);
+  color: var(--text-strong);
   background: var(--bg-color);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 .container {
@@ -104,10 +123,11 @@ h1, h2, h3, h4, h5, h6 { color: var(--text-color); }
   text-decoration: none;
   color: var(--text-color);
   background: var(--card-bg);
+  box-shadow: var(--shadow-base);
 }
 .card h3 { margin: 0 0 var(--spacing-sm) 0; }
 .card p { margin: 0; color: var(--muted-color); }
-.card:hover { border-color: #d1d5db; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.card:hover { border-color: #d1d5db; box-shadow: var(--shadow-hover); }
 
 .site-footer {
   border-top: 1px solid var(--border-color);
@@ -121,8 +141,14 @@ h1, h2, h3, h4, h5, h6 { color: var(--text-color); }
 
 @media (min-width: 720px) {
   .quick-nav .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
+}
+@media (min-width: 1024px) {
+  .quick-nav .grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1280px) {
+  .quick-nav .grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* 表单与弹窗基础样式 */
@@ -190,3 +216,60 @@ dialog form { max-height: 72vh; overflow: auto; }
 /* 笔记列表 */
 .note-item { padding: 8px 0; border-bottom: 1px solid var(--border-color); }
 .note-actions { display: flex; gap: 8px; margin-top: 6px; }
+
+/* =========================================================
+   增强：渐变背景 / 叠加层（Multiply）
+   使用说明：在容器上添加 .gradient-bg
+   ========================================================= */
+.gradient-bg { position: relative; background: linear-gradient(var(--primary-grad-angle), var(--primary-grad-start), var(--primary-grad-end)); }
+.gradient-bg::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--overlay-opacity); mix-blend-mode: multiply; pointer-events: none; }
+
+/* =========================================================
+   增强：毛玻璃（macOS Monterey 风格）
+   使用说明：在卡片/浮层添加 .glass
+   ========================================================= */
+.glass { position: relative; background: rgba(255,255,255,0.8); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.6); box-shadow: var(--shadow-base), 0 0 0 2px rgba(255,255,255,0.4) inset; }
+.glass::before { content: ""; position: absolute; inset: 0; opacity: 0.06; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(#n)'/></svg>"); background-size: 200px 200px; }
+
+/* =========================================================
+   动效系统：Hover/Active/Focus 与页面转场
+   ========================================================= */
+.btn, .btn-primary, .btn-secondary, .btn-danger { transition: transform var(--duration-hover) var(--ease-out), box-shadow var(--duration-hover) var(--ease-out); }
+.btn:active, .btn-primary:active, .btn-secondary:active, .btn-danger:active { transition: transform var(--duration-active) var(--ease-in); transform: scale(0.98); }
+.btn:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-danger:focus-visible { transform: scale(1.02); transition-timing-function: var(--ease-overshoot); }
+
+@keyframes slideInX { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+.page-enter { animation: slideInX 300ms var(--ease-out) both; }
+
+@keyframes modalFadeScale { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1.00); } }
+dialog[open] { animation: modalFadeScale 280ms var(--ease-out); transform-origin: center; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+dialog::backdrop { animation: fadeIn 280ms var(--ease-out); }
+
+/* =========================================================
+   字体阶梯与图标规范
+   ========================================================= */
+.text-12 { font-size: 12px; }
+.text-14 { font-size: 14px; }
+.text-16 { font-size: 16px; }
+.text-20 { font-size: 20px; }
+.text-24 { font-size: 24px; }
+.text-32 { font-size: 32px; }
+.text-48 { font-size: 48px; }
+
+svg.icon { width: 24px; height: 24px; stroke-width: 2; fill: none; stroke: currentColor; }
+.icon-24 { width: 24px; height: 24px; }
+.icon-32 { width: 32px; height: 32px; }
+.icon-48 { width: 48px; height: 48px; }
+
+/* =========================================================
+   间距工具（4px 增量）
+   ========================================================= */
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.gap-4 { gap: 4px; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
