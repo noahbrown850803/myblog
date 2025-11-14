@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人博客 - 旅程</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./about.html" data-page="about">我的</a></li>
+            <li><a href="./travel.html" data-page="travel">旅程</a></li>
+            <li><a href="./gallery.html" data-page="gallery">相册</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+            <li><a href="./hobbies.html" data-page="hobbies">兴趣</a></li>
+            <li><a href="./pets.html" data-page="pets">宠物</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="旅程地图">
+        <h1>旅程</h1>
+        <div id="map" class="map-box"></div>
+        <div class="mt-md">
+          <button id="add-journey-btn" class="btn btn-primary" aria-label="新增旅程">新增旅程</button>
+        </div>
+      </section>
+
+      <dialog id="add-journey-dialog" aria-label="新增旅程">
+        <form id="journey-form" method="dialog">
+          <h3 style="margin-top:0">新增旅程</h3>
+          <div class="form-grid">
+          <div class="form-row">
+            <label for="province">省份</label>
+            <select id="province" name="province" required></select>
+            <p class="error-text" data-for="province"></p>
+          </div>
+          <div class="form-row">
+            <label for="name">旅程名称</label>
+            <input id="name" name="name" type="text" required />
+            <p class="error-text" data-for="name"></p>
+          </div>
+          <div class="form-row">
+            <label for="start-date">开始日期</label>
+            <input id="start-date" name="startDate" type="date" required />
+            <p class="error-text" data-for="startDate"></p>
+          </div>
+          <div class="form-row">
+            <label for="end-date">结束日期</label>
+            <input id="end-date" name="endDate" type="date" required />
+            <p class="error-text" data-for="endDate"></p>
+          </div>
+          <div class="form-row">
+            <label for="companions">同行人（逗号分隔）</label>
+            <input id="companions" name="companions" type="text" placeholder="张三, 李四" />
+          </div>
+          <div class="form-row full">
+            <label for="notes">旅行感想</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="这一趟旅行的感受..."></textarea>
+          </div>
+          <div class="form-row full">
+            <label for="rating">喜欢程度（1-5 星）</label>
+            <div class="rating-stars" id="rating-stars" role="radiogroup" aria-label="喜欢程度">
+              <button type="button" data-value="1" aria-label="1 星">★</button>
+              <button type="button" data-value="2" aria-label="2 星">★</button>
+              <button type="button" data-value="3" aria-label="3 星">★</button>
+              <button type="button" data-value="4" aria-label="4 星">★</button>
+              <button type="button" data-value="5" aria-label="5 星">★</button>
+            </div>
+            <select id="rating" name="rating" class="rating-select" hidden tabindex="-1">
+              <option value="">请选择</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <p class="error-text" data-for="rating"></p>
+          </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">提交</button>
+            <button type="button" id="cancel-btn" class="btn btn-secondary">取消</button>
+          </div>
+          <p id="form-error" style="color:#b91c1c;display:none;margin-top:8px"></p>
+        </form>
+      </dialog>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/travel.js"></script>
+  </body>
+  </html>

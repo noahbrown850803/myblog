@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人博客 - 相册</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./about.html" data-page="about">我的</a></li>
+            <li><a href="./travel.html" data-page="travel">旅程</a></li>
+            <li><a href="./gallery.html" data-page="gallery">相册</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+            <li><a href="./hobbies.html" data-page="hobbies">兴趣</a></li>
+            <li><a href="./pets.html" data-page="pets">宠物</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="相册">
+        <h1>相册</h1>
+        <div class="toolbar mt-md">
+          <div role="group" aria-label="视图切换" class="toolbar">
+            <label><input type="radio" name="view" id="view-all" checked /> 全部</label>
+            <label><input type="radio" name="view" id="view-liked" /> 已点赞</label>
+          </div>
+          <div class="toolbar">
+            <label for="tag-filter">标签筛选</label>
+            <select id="tag-filter" aria-label="标签筛选"><option value="">全部</option></select>
+          </div>
+          <div class="toolbar">
+            <label for="upload-input">上传图片</label>
+            <input id="upload-input" type="file" accept="image/*" multiple />
+            <input id="upload-tag" type="text" placeholder="分类/标签（可选）" />
+            <small>仅临时效果展示，离开页面后重置</small>
+          </div>
+        </div>
+
+        <div id="gallery" class="masonry"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/gallery.js"></script>
+  </body>
+  </html>

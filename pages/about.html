@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人博客 - 我的页面</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./about.html" data-page="about">我的</a></li>
+            <li><a href="./travel.html" data-page="travel">旅程</a></li>
+            <li><a href="./gallery.html" data-page="gallery">相册</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+            <li><a href="./hobbies.html" data-page="hobbies">兴趣</a></li>
+            <li><a href="./pets.html" data-page="pets">宠物</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="个人信息">
+        <h1>我的页面</h1>
+        <div class="profile-card">
+          <img id="avatar-img" src="../assets/images/head.jpg" alt="个人头像" class="avatar" />
+          <div class="profile-info">
+            <p><strong>昵称：</strong><span id="display-name">-</span></p>
+            <p><strong>出生年月：</strong><span id="display-birth">-</span></p>
+            <p><strong>所在城市：</strong><span id="display-city">-</span></p>
+            <p><strong>个性签名：</strong><span id="display-signature">-</span></p>
+            <div class="toolbar">
+              <button id="edit-btn" class="btn">编辑信息</button>
+              <button id="reset-btn" class="btn btn-secondary">重置为默认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-links mt-md">
+          <h2 class="section-title">个人链接</h2>
+          <ul id="links-list" class="list-plain grid"></ul>
+        </div>
+      </section>
+
+      <dialog id="edit-dialog">
+        <form id="profile-form" method="dialog">
+          <h3 class="section-title">编辑个人信息</h3>
+          <div class="form-row">
+            <label for="avatar-input">头像上传</label>
+            <input id="avatar-input" type="file" accept="image/*" />
+            <small class="error-text" data-for="avatar"></small>
+          </div>
+          <div class="form-row">
+            <label for="name">昵称</label>
+            <input id="name" type="text" placeholder="请输入昵称" required />
+            <small class="error-text" data-for="name"></small>
+          </div>
+          <div class="form-row">
+            <label for="birth">出生年月</label>
+            <input id="birth" type="text" placeholder="如 1995-06 或 暂无" />
+            <small class="error-text" data-for="birth"></small>
+          </div>
+          <div class="form-row">
+            <label for="city">所在城市</label>
+            <input id="city" type="text" placeholder="如 广州" />
+            <small class="error-text" data-for="city"></small>
+          </div>
+          <div class="form-row">
+            <label for="signature">个性签名</label>
+            <textarea id="signature" rows="3" placeholder="开心就好"></textarea>
+            <small class="error-text" data-for="signature"></small>
+          </div>
+
+          <div class="form-row">
+            <label>个人链接</label>
+            <div id="links-editor" class="grid"></div>
+            <button id="add-link" type="button" class="btn btn-secondary mt-sm">添加链接</button>
+            <small class="error-text" data-for="links"></small>
+          </div>
+
+          <div class="form-actions mt-md">
+            <button id="save-btn" class="btn">保存</button>
+            <button id="cancel-btn" type="button" class="btn btn-secondary">取消</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/about.js"></script>
+  </body>
+  </html>

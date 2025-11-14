@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>书的读书笔记</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="书籍信息">
+        <h1 id="book-title">书籍</h1>
+        <p><small id="book-meta"></small></p>
+        <p><a id="edit-book-link" href="#">编辑书单信息</a> · <a id="back-books" href="./books.html">返回书单</a></p>
+      </section>
+      <section aria-label="新增笔记">
+        <label for="note-input">新增读书笔记</label>
+        <div class="toolbar">
+          <input id="note-input" type="text" placeholder="输入笔记内容，按回车或点击新增" style="flex:1" />
+          <button id="add-note-btn" type="button" class="btn btn-primary">新增</button>
+        </div>
+      </section>
+      <section aria-label="笔记列表">
+        <h2 class="section-title mt-md">我的读书笔记</h2>
+        <ul id="notes-list"></ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/book.js"></script>
+  </body>
+  </html>

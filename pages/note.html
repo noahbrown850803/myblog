@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>读书笔记详情</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <article id="note-article" aria-label="读书笔记">
+        <h1 id="note-title">笔记详情</h1>
+        <p><small id="note-time"></small></p>
+        <div id="note-content"></div>
+        <p><a id="back-link" href="./books.html">返回书单</a></p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/note.js"></script>
+  </body>
+  </html>

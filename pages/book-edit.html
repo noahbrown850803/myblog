@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>编辑书单信息</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./books.html" data-page="books">读书</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="编辑书籍">
+        <h1>编辑书单信息</h1>
+        <form id="book-form">
+          <div class="form-row">
+            <label for="title">书名</label>
+            <input id="title" type="text" required />
+          </div>
+          <div class="form-row">
+            <label for="author">作者</label>
+            <input id="author" type="text" />
+          </div>
+          <div class="form-row">
+            <label for="category">分类</label>
+            <input id="category" type="text" />
+          </div>
+          <div class="form-row">
+            <label for="cover">封面地址</label>
+            <input id="cover" type="text" placeholder="相对路径或 URL" />
+          </div>
+          <div class="toolbar mt-md">
+            <button id="save-btn" type="button" class="btn btn-primary">保存</button>
+            <a id="back-link" class="btn btn-secondary" href="./books.html">返回书单</a>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/router.js"></script>
+    <script type="module" src="../js/modules/book-edit.js"></script>
+  </body>
+  </html>

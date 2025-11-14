@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>旅程详情</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">我的博客</a>
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="../index.html" data-page="home">首页</a></li>
+            <li><a href="./travel.html" data-page="travel" class="active">旅程</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section aria-label="旅程详情页头">
+        <div class="toolbar toolbar-spread mt-md">
+          <h1 id="province-title" class="section-title">旅程详情</h1>
+          <a href="./travel.html" class="btn btn-secondary" aria-label="返回旅程">返回</a>
+        </div>
+      </section>
+
+      <section aria-label="照片瀑布流" class="mt-md">
+        <div class="toolbar toolbar-spread">
+          <h3 class="section-title">照片</h3>
+          <label class="btn btn-primary" for="add-photo-input">添加照片</label>
+          <input id="add-photo-input" type="file" accept="image/*" hidden />
+        </div>
+        <div id="gallery" class="masonry"></div>
+      </section>
+
+      <section aria-label="旅程详情" class="mt-lg">
+        <h3 class="section-title">详情</h3>
+        <div id="details" class="card"></div>
+      </section>
+
+      <dialog id="edit-dialog">
+        <form id="edit-form" method="dialog">
+          <h3 class="section-title">编辑旅程</h3>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="edit-name">旅程名称</label>
+              <input id="edit-name" name="name" type="text" required />
+              <p class="error-text" data-for="name"></p>
+            </div>
+            <div class="form-row">
+              <label for="edit-start">开始日期</label>
+              <input id="edit-start" name="startDate" type="date" required />
+              <p class="error-text" data-for="startDate"></p>
+            </div>
+            <div class="form-row">
+              <label for="edit-end">结束日期</label>
+              <input id="edit-end" name="endDate" type="date" required />
+              <p class="error-text" data-for="endDate"></p>
+            </div>
+            <div class="form-row full">
+              <label for="edit-companions">同行人（逗号分隔）</label>
+              <input id="edit-companions" name="companions" type="text" />
+            </div>
+            <div class="form-row full">
+              <label for="edit-notes">旅行感想</label>
+              <textarea id="edit-notes" name="notes" rows="4"></textarea>
+            </div>
+            <div class="form-row full">
+              <label>喜欢程度（1-5 星）</label>
+              <div class="rating-stars" id="edit-rating-stars" role="radiogroup" aria-label="喜欢程度">
+                <button type="button" data-value="1" aria-label="1 星">★</button>
+                <button type="button" data-value="2" aria-label="2 星">★</button>
+                <button type="button" data-value="3" aria-label="3 星">★</button>
+                <button type="button" data-value="4" aria-label="4 星">★</button>
+                <button type="button" data-value="5" aria-label="5 星">★</button>
+              </div>
+              <select id="edit-rating" class="rating-select" hidden tabindex="-1">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+              <p class="error-text" data-for="rating"></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <button type="button" id="edit-cancel" class="btn btn-secondary">取消</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="confirm-dialog">
+        <form method="dialog">
+          <h3 style="margin-top:0">确认删除</h3>
+          <p id="confirm-text" style="margin:8px 0 16px 0">确定删除？此操作不可恢复。</p>
+          <div class="form-actions">
+            <button id="confirm-yes" class="btn btn-primary">确定</button>
+            <button id="confirm-no" type="button" class="btn btn-secondary">取消</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <div class="container"><small>© 2025 我的博客</small></div>
+    </footer>
+    <script type="module" src="../js/modules/province-detail.js"></script>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+:root {
+  --primary-color: #3B82F6;
+  --primary-hover: #2563EB;
+  --focus-color: #60A5FA;
+  --danger-color: #EF4444;
+  --text-color: #111827;
+  --muted-color: #6B7280;
+  --bg-color: #F9FAFB;
+  --card-bg: #FFFFFF;
+  --border-color: #E5E7EB;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --max-width: 1080px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text-color);
+  background: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--text-color); }
+.section-title { margin-top: 0; }
+.muted { color: var(--muted-color); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.site-header {
+  border-bottom: 1px solid var(--border-color);
+  background: #fff;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+}
+.brand {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  text-decoration: none;
+  color: var(--muted-color);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.site-nav a.active, .site-nav a:hover { color: #fff; background: var(--primary-color); }
+
+.hero {
+  padding: var(--spacing-lg) 0;
+  text-align: center;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 16px; cursor: pointer; line-height: 1; }
+.btn-primary {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: #fff; color: var(--text-color); border: 1px solid var(--border-color); }
+.btn-secondary:hover { background: #f9fafb; }
+.btn-danger { background: var(--danger-color); color: #fff; border: none; }
+.btn-danger:hover { filter: brightness(1.05); }
+
+.btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+
+.quick-nav .grid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: 1fr;
+  margin: var(--spacing-lg) 0;
+}
+.card {
+  display: block;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  text-decoration: none;
+  color: var(--text-color);
+  background: var(--card-bg);
+}
+.card h3 { margin: 0 0 var(--spacing-sm) 0; }
+.card p { margin: 0; color: var(--muted-color); }
+.card:hover { border-color: #d1d5db; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+  margin-top: var(--spacing-lg);
+}
+.site-footer .container {
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .quick-nav .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 表单与弹窗基础样式 */
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--spacing-md); }
+.form-row input, .form-row select, .form-row textarea {
+  height: 40px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 14px; background: #fff;
+}
+.form-row input:focus-visible, .form-row select:focus-visible, .form-row textarea:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.toolbar-spread { justify-content: space-between; align-items: center; }
+.grid-two { display: grid; gap: var(--spacing-md); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid-two { grid-template-columns: 1fr 2fr; } }
+
+.grid { display: grid; gap: var(--spacing-sm); }
+.profile-card { display: flex; gap: var(--spacing-md); align-items: center; flex-wrap: wrap; }
+.avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.profile-info { min-width: 240px; }
+.map-box { height: 380px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+
+/* 列表工具 */
+.list-plain { list-style: none; padding: 0; margin: 0; }
+
+dialog { border: none; border-radius: 12px; padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); width: min(760px, 92vw); }
+dialog::backdrop { background: rgba(0,0,0,0.35); backdrop-filter: blur(2px); }
+dialog form { max-height: 72vh; overflow: auto; }
+
+/* 表单两列栅格（桌面端） */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .form-row.full { grid-column: 1 / -1; }
+}
+
+/* 字段错误状态 */
+.form-row.error input,
+.form-row.error select,
+.form-row.error textarea { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.1); }
+.error-text { color: #b91c1c; font-size: 12px; margin: 4px 0 0; min-height: 14px; }
+
+/* 星级评分 */
+.rating-stars { display: inline-flex; gap: 6px; align-items: center; }
+.rating-stars button { background: transparent; border: none; cursor: pointer; font-size: 20px; line-height: 1; color: #9ca3af; padding: 2px; }
+.rating-stars button.active { color: #f59e0b; }
+.rating-select { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* 提交按钮区域固定在底部 */
+.form-actions { position: sticky; bottom: 0; background: #fff; padding-top: 8px; }
+
+/* 轻量 Toast */
+.toast { position: fixed; top: 16px; right: 16px; background: #111827; color: #fff; padding: 10px 12px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 50; display: none; }
+
+/* 瀑布流布局 */
+.masonry { column-gap: 12px; }
+@media (min-width: 480px) { .masonry { column-count: 2; } }
+@media (min-width: 860px) { .masonry { column-count: 3; } }
+.masonry-item { break-inside: avoid; margin-bottom: 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); background: #fff; }
+.masonry-item img { display: block; width: 100%; height: auto; }
+.masonry-item { position: relative; }
+.photo-toolbar { position: absolute; top: 6px; right: 6px; display: inline-flex; gap: 6px; }
+.photo-toolbar .btn { padding: 6px 8px; font-size: 12px; }
+.masonry-item .toolbar { padding: 8px 10px; }
+
+/* 笔记列表 */
+.note-item { padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+.note-actions { display: flex; gap: 8px; margin-top: 6px; }
